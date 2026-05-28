@@ -1,11 +1,16 @@
 // Modules
-const {app, BrowserWindow} = require('electron')
+const {app, BrowserWindow,ipcMain} = require('electron')
 const windowStateKeeper = require('electron-window-state')
-
+const path = require('path')
 // Keep a global reference of the window object, if you don't, the window will
 // be closed automatically when the JavaScript object is garbage collected.
 let mainWindow
 
+ipcMain.on('new-item',(event,itemUrl)=>{
+  setTimeout(() => {
+    event.sender.send('new-item-success','New item from main process')
+  }, 2000);
+})
 // Create a new BrowserWindow when `app` is ready
 function createWindow () {
 
@@ -19,11 +24,7 @@ function createWindow () {
     width: state.width, height: state.height,
     minWidth: 350, maxWidth: 650, minHeight: 300,
     webPreferences: {
-      // --- !! IMPORTANT !! ---
-      // Disable 'contextIsolation' to allow 'nodeIntegration'
-      // 'contextIsolation' defaults to "true" as from Electron v12
-      contextIsolation: false,
-      nodeIntegration: true
+     preload: path.join(__dirname, 'preload.js'),
     }
   })
   mainWindow.loadFile('renderer/main.html')
@@ -32,7 +33,7 @@ function createWindow () {
   state.manage(mainWindow)
 
  
-  mainWindow.webContents.openDevTools();
+  // mainWindow.webContents.openDevTools();
 
   mainWindow.on('closed',  () => {
     mainWindow = null
