@@ -1,0 +1,28 @@
+{
+  "name": "electronjs-bookmarking-app",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/mohammadAbdulMouty/electronjs-bookmarking-app#readme",
+  "bugs": {
+    "url": "https://github.com/mohammadAbdulMouty/electronjs-bookmarking-app/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohammadAbdulMouty/electronjs-bookmarking-app.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+   "start": "electron .",
+    "watch": "nodemon --exec electron ."
+  },
+  "devDependencies": {
+    "electron": "^42.3.0",
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "electron-window-state": "^5.0.3"
+  }
+}
