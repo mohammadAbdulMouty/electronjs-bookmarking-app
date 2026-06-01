@@ -1,11 +1,10 @@
-
+import {addItemDom} from './items.js'
 
 let showModal = document.getElementById('show-modal'),
     closeModal = document.getElementById('close-modal'),
     modal = document.getElementById('modal'),
     addItem = document.getElementById('add-item'),
     itemUrl = document.getElementById('url')
-
 
 // Disable & Enable modal buttons
 const toggleModalButtons = ()=>{
@@ -42,7 +41,10 @@ itemUrl.addEventListener('keyup',e=>{
 })
 
 
-window.electronAPI.newItemSuccess(()=>{
+window.electronAPI.newItemSuccess((e,newItem)=>{
+    console.log(newItem)
+    console.log(e)
+    addItemDom(newItem,true)
     toggleModalButtons()
     modal.style.display = 'none'
     itemUrl.value = ''

@@ -5,7 +5,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   newItemSuccess:(callback)=>{
     ipcRenderer.on('new-item-success',(e, newItem)=>{
         console.log(newItem)
-        callback()
+        callback(e,newItem)
     })
   }
 })
