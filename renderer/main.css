@@ -105,8 +105,16 @@ main {
   border-bottom: lightgray 2px solid;
   background:#fafafa;
   padding:10px;
+  border-left: 10px solid lightgray;
 }
 
+.read-item:hover{
+  background-color: #eee;
+}
+
+.read-item.selected{
+  border-left-color: dodgerblue;
+}
 .read-item img {
   width: 20%;
   margin-right: 20px;

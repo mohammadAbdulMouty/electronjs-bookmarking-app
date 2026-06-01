@@ -1,11 +1,21 @@
-import {addItemDom} from './items.js'
+import {addItemDom, changeSelection} from './items.js'
 
 let showModal = document.getElementById('show-modal'),
     closeModal = document.getElementById('close-modal'),
     modal = document.getElementById('modal'),
     addItem = document.getElementById('add-item'),
-    itemUrl = document.getElementById('url')
+    itemUrl = document.getElementById('url'),
+    search = document.getElementById('search')
 
+
+    
+search.addEventListener('keyup',e=>{
+    //loop items 
+    Array.from(document.getElementsByClassName('read-item')).forEach(item=>{
+        let hasMatch = item.innerText.toLowerCase().includes(search.value)
+        item.style.display = hasMatch?'flex':'none'
+    })
+})
 // Disable & Enable modal buttons
 const toggleModalButtons = ()=>{
     if(addItem.disabled == true){
@@ -48,4 +58,11 @@ window.electronAPI.newItemSuccess((e,newItem)=>{
     toggleModalButtons()
     modal.style.display = 'none'
     itemUrl.value = ''
+})
+
+
+document.addEventListener('keydown',e=>{
+    if(e.key == 'ArrowUp' || e.key == 'ArrowDown'){
+        changeSelection(e.key)
+    }
 })
